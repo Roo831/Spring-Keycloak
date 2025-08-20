@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+
   keycloak:
     image: keycloak/keycloak:21.1.0
     container_name: keycloak
@@ -11,7 +12,7 @@ services:
     ports:
       - "8080:8080"
 
-  spring-app:
+  spring-keycloak-demo:
     build: .
     container_name: spring-keycloak-demo
     ports:
