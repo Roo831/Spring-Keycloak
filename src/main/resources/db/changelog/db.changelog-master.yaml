@@ -1,7 +1,0 @@
-databaseChangeLog:
-  - changeSet:
-      id: 1-create-users-table
-      author: rpoptsov
-      changes:
-        - sqlFile:
-            path: classpath:/db/changelog/init.sql

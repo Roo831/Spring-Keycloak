@@ -2,15 +2,6 @@ version: '3.8'
 
 services:
 
-  sqlcont:
-    image: postgres
-    environment:
-      POSTGRES_USER: 'keycloak'
-      POSTGRES_PASSWORD: 'keycloak'
-      POSTGRES_DB: keycloak
-    ports:
-      - "5433:5432"
-
   keycloak:
     image: keycloak/keycloak:21.1.0
     container_name: keycloak
@@ -21,7 +12,7 @@ services:
     ports:
       - "8080:8080"
 
-  spring-app:
+  spring-keycloak-demo:
     build: .
     container_name: spring-keycloak-demo
     ports:
@@ -29,5 +20,4 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: dev
     depends_on:
-      - sqlcont
       - keycloak

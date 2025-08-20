@@ -1,3 +1,5 @@
 package com.example.keycloakdemo.dto;
 
-public record AuthResponse(String token) {}
+
+public record AuthResponse(String accessToken, String refreshToken) {
+}

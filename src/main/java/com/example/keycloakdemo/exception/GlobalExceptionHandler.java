@@ -36,16 +36,6 @@ public class GlobalExceptionHandler {
         return createErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(EntityDoesNotExistsException.class)
-    public ResponseEntity<Map<String, String>> handleEntityNotFound(EntityDoesNotExistsException ex) {
-        return createErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND);
-    }
-
-    @ExceptionHandler(EntityAlreadyExistsException.class)
-    public ResponseEntity<Map<String, String>> handleEntityExists(EntityAlreadyExistsException ex) {
-        return createErrorResponse(ex.getMessage(), HttpStatus.CONFLICT);
-    }
-
     @ExceptionHandler(ExpiredJwtException.class)
     public ResponseEntity<Map<String, String>> handleExpiredJwt(ExpiredJwtException ex) {
         return createErrorResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED);
@@ -53,7 +43,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGenericException(Exception ex) {
-        return createErrorResponse("Internal server error", HttpStatus.INTERNAL_SERVER_ERROR);
+        return createErrorResponse("Internal server error: " + ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     private ResponseEntity<Map<String, String>> createErrorResponse(String message, HttpStatus status) {
